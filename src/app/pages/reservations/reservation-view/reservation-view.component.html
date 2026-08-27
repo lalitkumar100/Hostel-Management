@@ -1,0 +1,229 @@
+@if (reservation) {
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <h2>Reservation Details</h2>
+      <p class="text-muted">
+        Reservation #{{ reservation.reservationId }}
+      </p>
+    </div>
+
+    <a
+      routerLink="/reservations"
+      class="btn btn-secondary">
+      Back to Reservations
+    </a>
+
+  </div>
+
+
+  <div class="row">
+
+    <!-- Guest Information -->
+
+    <div class="col-md-6 mb-4">
+
+      <div class="card shadow-sm h-100">
+
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            Guest Information
+          </h5>
+        </div>
+
+        <div class="card-body">
+
+          <p>
+            <strong>Guest ID:</strong>
+            {{ reservation.guest.guestId }}
+          </p>
+
+          <p>
+            <strong>Name:</strong>
+            {{ reservation.guest.name }}
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            {{ reservation.guest.email }}
+          </p>
+
+          <p>
+            <strong>Phone:</strong>
+            {{ reservation.guest.phone }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Reservation Information -->
+
+    <div class="col-md-6 mb-4">
+
+      <div class="card shadow-sm h-100">
+
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">
+            Reservation Information
+          </h5>
+        </div>
+
+        <div class="card-body">
+
+          <p>
+            <strong>Reservation ID:</strong>
+            {{ reservation.reservationId }}
+          </p>
+
+          <p>
+            <strong>Check-in:</strong>
+            {{ reservation.checkInDate }}
+          </p>
+
+          <p>
+            <strong>Check-out:</strong>
+            {{ reservation.checkOutDate }}
+          </p>
+
+          <p>
+            <strong>Number of Guests:</strong>
+            {{ reservation.numberOfGuests }}
+          </p>
+
+          <p>
+            <strong>Status:</strong>
+
+            <span class="badge bg-success">
+              {{ reservation.status }}
+            </span>
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Selected Rooms -->
+
+    <div class="col-12 mb-4">
+
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-info">
+
+          <h5 class="mb-0">
+            Selected Rooms
+          </h5>
+
+        </div>
+
+        <div class="card-body">
+
+          <div class="table-responsive">
+
+            <table class="table table-bordered">
+
+              <thead class="table-dark">
+
+                <tr>
+                  <th>Room No.</th>
+                  <th>Type</th>
+                  <th>Capacity</th>
+                  <th>Price / Night</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                @for (
+                  room of reservation.rooms;
+                  track room.roomId
+                ) {
+
+                  <tr>
+
+                    <td>
+                      {{ room.roomNumber }}
+                    </td>
+
+                    <td>
+                      {{ room.roomType }}
+                    </td>
+
+                    <td>
+                      {{ room.capacity }}
+                    </td>
+
+                    <td>
+                      ₹{{ room.pricePerNight }}
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Total -->
+
+    <div class="col-md-6 offset-md-6">
+
+      <div class="card shadow-sm">
+
+        <div class="card-body text-end">
+
+          <p>
+            <strong>Number of Nights:</strong>
+            {{ getNights() }}
+          </p>
+
+          <h4>
+            Total Amount:
+            ₹{{ reservation.totalAmount }}
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <div class="alert alert-danger">
+
+    Reservation not found.
+
+  </div>
+
+  <a
+    routerLink="/reservations"
+    class="btn btn-secondary">
+
+    Back to Reservations
+
+  </a>
+
+}

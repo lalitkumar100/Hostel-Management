@@ -1,0 +1,95 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+  <div>
+    <h2>Guests</h2>
+    <p class="text-muted">
+      Manage hotel guests
+    </p>
+  </div>
+
+  <a
+    routerLink="/guests/add"
+    class="btn btn-primary">
+    + Add Guest
+  </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+  <div class="card-header">
+    <h5 class="mb-0">Guest List</h5>
+  </div>
+
+  <div class="card-body p-0">
+
+    <table class="table table-hover table-bordered mb-0">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for (guest of guests; track guest.guestId) {
+
+          <tr>
+
+            <td>
+              {{ guest.guestId }}
+            </td>
+
+            <td>
+              {{ guest.name }}
+            </td>
+
+            <td>
+              {{ guest.email }}
+            </td>
+
+            <td>
+              {{ guest.phone }}
+            </td>
+
+            <td>
+
+              <a
+                class="btn btn-info btn-sm me-2"
+                [routerLink]="['/guests/view', guest.guestId]">
+                View
+              </a>
+
+              <a
+                class="btn btn-warning btn-sm me-2"
+                [routerLink]="['/guests/edit', guest.guestId]">
+                Edit
+              </a>
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="deleteGuest(guest.guestId)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,277 @@
+<div class="row">
+
+  <!-- Form -->
+
+  <div class="col-md-7">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+          Create Reservation
+        </h4>
+      </div>
+
+      <div class="card-body">
+
+        <!-- Guest -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Guest
+          </label>
+
+          <select
+            class="form-select"
+            name="guest"
+            [(ngModel)]="selectedGuestId">
+
+            <option [ngValue]="0">
+              Select Guest
+            </option>
+
+            @for (guest of guests; track guest.guestId) {
+
+              <option [ngValue]="guest.guestId">
+
+                {{ guest.name }}
+                - {{ guest.phone }}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- Check-in -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Check-in Date
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            name="checkInDate"
+            [(ngModel)]="checkInDate"
+            (change)="calculateTotal()">
+
+        </div>
+
+
+        <!-- Check-out -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Check-out Date
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            name="checkOutDate"
+            [(ngModel)]="checkOutDate"
+            (change)="calculateTotal()">
+
+        </div>
+
+
+        <!-- Number of Guests -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Number of Guests
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            name="numberOfGuests"
+            [(ngModel)]="numberOfGuests"
+            min="1">
+
+        </div>
+
+
+        <!-- Rooms -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Select Rooms
+          </label>
+
+          @for (room of rooms; track room.roomId) {
+
+            <div class="form-check border rounded p-3 mb-2">
+
+              <input
+                class="form-check-input ms-0 me-2"
+                type="checkbox"
+                [id]="'room-' + room.roomId"
+                [checked]="isRoomSelected(room)"
+                (change)="toggleRoom(room)">
+
+              <label
+                class="form-check-label"
+                [for]="'room-' + room.roomId">
+
+                <strong>
+                  Room {{ room.roomNumber }}
+                </strong>
+
+                <br>
+
+                <span class="text-muted">
+
+                  {{ room.roomType }}
+                  -
+                  ₹{{ room.pricePerNight }} / night
+                  -
+                  Capacity: {{ room.capacity }}
+
+                </span>
+
+              </label>
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <button
+          class="btn btn-success me-2"
+          (click)="createReservation()">
+
+          Create Reservation
+
+        </button>
+
+        <a
+          routerLink="/reservations"
+          class="btn btn-secondary">
+
+          Cancel
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Summary -->
+
+  <div class="col-md-5">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+          Reservation Summary
+        </h5>
+
+      </div>
+
+      <div class="card-body">
+
+        <p>
+          <strong>Guest:</strong>
+
+          @if (selectedGuestId !== 0) {
+
+            {{ guests.find(
+              g => g.guestId === selectedGuestId
+            )?.name }}
+
+          } @else {
+
+            Not selected
+
+          }
+
+        </p>
+
+
+        <p>
+          <strong>Rooms:</strong>
+        </p>
+
+        @if (selectedRooms.length === 0) {
+
+          <p class="text-muted">
+            No rooms selected
+          </p>
+
+        } @else {
+
+          @for (
+            room of selectedRooms;
+            track room.roomId
+          ) {
+
+            <div class="d-flex justify-content-between mb-2">
+
+              <span>
+                Room {{ room.roomNumber }}
+                - {{ room.roomType }}
+              </span>
+
+              <span>
+                ₹{{ room.pricePerNight }}
+              </span>
+
+            </div>
+
+          }
+
+        }
+
+
+        <hr>
+
+
+        <p>
+          <strong>Check-in:</strong>
+          {{ checkInDate || 'Not selected' }}
+        </p>
+
+        <p>
+          <strong>Check-out:</strong>
+          {{ checkOutDate || 'Not selected' }}
+        </p>
+
+        <p>
+          <strong>Nights:</strong>
+          {{ nights }}
+        </p>
+
+        <hr>
+
+        <h4>
+          Total:
+          ₹{{ totalAmount }}
+        </h4>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

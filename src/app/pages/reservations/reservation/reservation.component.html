@@ -1,0 +1,145 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+  <div>
+    <h2>Reservations</h2>
+    <p class="text-muted">
+      Manage hotel reservations
+    </p>
+  </div>
+
+  <a
+    routerLink="/reservations/add"
+    class="btn btn-primary">
+    + New Reservation
+  </a>
+
+</div>
+
+<div class="card shadow-sm">
+
+  <div class="card-header">
+    <h5 class="mb-0">Reservation List</h5>
+  </div>
+
+  <div class="card-body p-0">
+
+    @if (reservations.length === 0) {
+
+      <div class="text-center p-5">
+
+        <h5>No Reservations Found</h5>
+
+        <p class="text-muted">
+          Create your first reservation.
+        </p>
+
+        <a
+          routerLink="/reservations/add"
+          class="btn btn-primary">
+          Create Reservation
+        </a>
+
+      </div>
+
+    } @else {
+
+      <table class="table table-bordered table-hover mb-0">
+
+        <thead class="table-dark">
+
+          <tr>
+            <th>ID</th>
+            <th>Guest</th>
+            <th>Rooms</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Guests</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (
+            reservation of reservations;
+            track reservation.reservationId
+          ) {
+
+            <tr>
+
+              <td>
+                {{ reservation.reservationId }}
+              </td>
+
+              <td>
+                {{ reservation.guest.name }}
+              </td>
+
+              <td>
+
+                @for (
+                  room of reservation.rooms;
+                  track room.roomId
+                ) {
+
+                  <span class="badge bg-secondary me-1">
+                    {{ room.roomNumber }}
+                  </span>
+
+                }
+
+              </td>
+
+              <td>
+                {{ reservation.checkInDate }}
+              </td>
+
+              <td>
+                {{ reservation.checkOutDate }}
+              </td>
+
+              <td>
+                {{ reservation.numberOfGuests }}
+              </td>
+
+              <td>
+                ₹{{ reservation.totalAmount }}
+              </td>
+
+              <td>
+
+                <span class="badge bg-success">
+                  {{ reservation.status }}
+                </span>
+
+              </td>
+
+              <td>
+
+                <a
+                  class="btn btn-info btn-sm"
+                  [routerLink]="[
+                    '/reservations/view',
+                    reservation.reservationId
+                  ]">
+                  View
+                </a>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    }
+
+  </div>
+
+</div>

@@ -1,0 +1,86 @@
+<div class="row justify-content-center">
+
+  <div class="col-md-7">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Add Guest</h4>
+      </div>
+
+      <div class="card-body">
+
+        <form (ngSubmit)="saveGuest()">
+
+          <div class="mb-3">
+
+            <label class="form-label">
+              Guest Name
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="name"
+              [(ngModel)]="guest.name"
+              placeholder="Enter guest name"
+              required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label class="form-label">
+              Email
+            </label>
+
+            <input
+              type="email"
+              class="form-control"
+              name="email"
+              [(ngModel)]="guest.email"
+              placeholder="Enter email"
+              required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label class="form-label">
+              Phone
+            </label>
+
+            <input
+              type="tel"
+              class="form-control"
+              name="phone"
+              [(ngModel)]="guest.phone"
+              placeholder="Enter phone number"
+              required>
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="btn btn-success me-2">
+            Save Guest
+          </button>
+
+          <a
+            routerLink="/guests"
+            class="btn btn-secondary">
+            Cancel
+          </a>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
